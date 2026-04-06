@@ -1,0 +1,54 @@
+## --- Archivos auxiliares del núcleo de LaTeX ---
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+## --- Bibliografía (BibTeX / Biber) ---
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+## --- Índices y glosarios ---
+*.glo
+*.idx
+*.ilg
+*.ind
+*.ist
+*.glg
+*.gls
+*.nlo
+*.nls
+
+## --- Beamer (Presentaciones) ---
+*.nav
+*.snm
+*.vrb
+
+## --- Archivos de respaldo y temporales de editores ---
+*~
+*.bak
+*.sav
+*.swp
+*.tmp
+
+## --- Archivos de salida (PDF) ---
+# Descomenta la siguiente línea si NO quieres subir el PDF final al repo.
+# En pósteres/tesis suele ser útil subirlo, pero en código puro se ignora.
+# *.pdf
+
+## --- Directorios de salida específicos (si usas -output-directory) ---
+/build/
+/out/
+
+## --- Archivos de configuración de editores ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

@@ -1,0 +1,256 @@
+% Unofficial University of Cambridge Poster Template
+% https://github.com/andiac/gemini-cam
+% a fork of https://github.com/anishathalye/gemini
+% also refer to https://github.com/k4rtik/uchicago-poster
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[orientation=portrait,size=a1,scale=1.2]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{nott}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+
+\usepackage{siunitx}
+
+% ====================
+% Lengths
+% ====================
+
+% If you have N columns, choose \sepwidth and \colwidth such that
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.45\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Title
+% ====================
+
+\title{Multimodal Human Activity Recognition using Fusion Strategies}
+
+\author{Miguel Salinas Gancedo \inst{1} \and Antonio López \inst{1} \and José María Enguita \inst{1}}
+
+\institute[shortinst]{\inst{1} Universidad Oviedo}
+
+% ====================
+% Footer (optional)
+% ====================
+
+\footercontent{
+	\href{https://simur.dieecs.com/}{https://simur.dieecs.com} \hfill
+	Jornada de Difusión \hfill
+	\href{mailto:uo34525@uniovi.es}{uo34525@uniovi.es}}
+% (can be left out to remove footer)
+
+
+% ====================
+% Logo (optional)
+% ====================
+
+% use this to include logos on the left and/or right side of the header:
+\logoright{\includegraphics[height=6cm]{logos/qr.png}}
+\logoleft{\includegraphics[height=3cm]{logos/simur.png}}
+
+\setbeamertemplate{headline}{
+	\begin{beamercolorbox}[wd=\paperwidth]{headline}
+		\vspace{2ex}
+		\begin{columns}[c]
+			\begin{column}{0.2\paperwidth}
+				\centering
+				\ifdefined\insertlogoleft \insertlogoleft \else \hfill \fi
+			\end{column}
+			%
+			\begin{column}{0.6\paperwidth}
+				\centering
+				{\usebeamercolor[fg]{headline}\huge\bfseries\inserttitle\\[2ex]}
+				{\usebeamercolor[fg]{headline}\large\insertauthor\\[1ex]}
+				{\usebeamercolor[fg]{headline}\normalsize\insertinstitute}
+			\end{column}
+			%
+			\begin{column}{0.2\paperwidth}
+				\centering
+				\ifdefined\insertlogoright \insertlogoright \else \hfill \fi
+			\end{column}
+		\end{columns}
+		\vspace{2ex}
+	\end{beamercolorbox}
+}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+	\begin{frame}[t]
+		\begin{columns}[t]
+
+		\separatorcolumn
+		
+			\begin{column}{\colwidth}
+			
+			  \begin{block}{Abstract}
+			
+				Wearable inertial sensors have become essential for digital health monitoring, yet most large-scale cohort studies still rely on single-sensor placements, typically at the wrist or thigh. While both locations offer unique advantages, single-sensor setups often fail to capture the full complexity of human movement. This study systematically evaluates multimodal fusion strategies for integrating data from wrist and thigh-mounted Inertial Measurement Units (IMUs) to improve physical activity classification. Using data from the WearablePerMed project which mirrors the dual-sensor protocol of the IMPACT (Spain) cohort we compared single-sensor baselines against early fusion (feature concatenation) and late fusion (Stacking and Mixture of Experts) approaches across three levels of activity granularity (4, 8, and 15 classes).
+			
+			  \end{block}
+			
+			  \begin{block}{Introduction}
+				This study evaluates multimodal fusion of wrist and thigh IMUs to improve physical activity classification, overcoming the limitations of common single-sensor setups that fail to capture complex human movement.
+				
+				\begin{itemize}
+					\item \textbf{Sensor Complementarity:} Wrist devices excel at upper limb dynamics but are suboptimal for posture, while thigh sensors accurately estimate sitting and standing but lack sensitivity to fine arm movements.
+					\item \textbf{Methodological Gap:} Despite the growth of multisensor initiatives like the IMPACT cohort, there is a lack of comparative evidence on which fusion strategies—ranging from simple concatenation to Mixture-of-Experts provide the most reliable gains.
+					\item \textbf{Research Objective:} Using data from the WearablePerMed project, this work quantifies the performance of various integration strategies across multiple activity granularities to establish evidence-based guidelines for future multisite sensor deployments.
+				\end{itemize}
+				
+				This work provides new methodological insights into the design of multisite wearable-sensor systems to achieve more accurate and comprehensive characterization of human behavior.
+			  \end{block}
+			
+			  \begin{block}{Fusion and Method Strategies}
+			
+				This section details sensor fusion architectures for classification. Early Fusion uses raw signal concatenation to train a single Random Forest (RF) model. Late Fusion, via Stacking and MoE patterns with RF and AE/VAE variants, employs individual models to feed a final Logistic Regression meta-learner.
+				
+				\begin{table}[h!]
+					\centering
+					\small
+					\caption{Key Sensor Fusion Strategy Comparisons}
+					% Using @{\extracolsep{\fill}} stretches the table to exactly the text width
+					\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l p{8cm}}
+						\hline
+						\textbf{Fusion Strategy} & \textbf{Method} & \textbf{Performance Observation} \\ \hline
+						Early Fusion & Concatenation & Robust with fewer classes. \\ \hline
+						Late Fusion: RF & Stacking/MoE & Best performance across all class counts. \\ \hline
+						Late Fusion: AE/VAE & Stacking/MoE & Lower accuracy; scales poorly with 15 classes. \\ \hline
+					\end{tabular*}
+				\end{table}
+									
+			    \begin{figure}
+			   	    \centering
+					\caption{Fusion Models Methods}
+					\includegraphics[width=0.8\linewidth]{images/comparation.png}
+			    \end{figure}
+			
+			  \end{block}
+			
+			\end{column}
+			
+			\separatorcolumn
+			
+			\begin{column}{\colwidth}
+			
+			  \begin{block}{Results}
+			
+				\begin{enumerate}
+					\item \textbf{Fusion improves performance:} both early fusion (feature concatenation) and late fusion (stacking and MoE) outperform individual sensor models, supporting the hypothesis that multi-sensor information is complementary.
+					
+					\item \textbf{Late fusion is superior to early fusion:} stacking and mixture-of-experts approaches generally achieve higher median F1-scores than simple concatenation.
+					
+					\item \textbf{Random Forest--based fusion is the most effective:} models using Random Forest as base learners or experts consistently yield the highest performance and stability.
+					
+					\item \textbf{Representation learning approaches show higher variance:} autoencoder and VAE-based models underperform compared to tree-based methods, particularly in more complex classification scenarios.
+					
+					\item \textbf{Performance decreases with class granularity, but fusion methods remain advantageous:} although performance drops as the number of classes increases, fusion methods maintain a consistent advantage even in the most challenging 15-class setting.
+				\end{enumerate}
+				
+				% \begin{table}[h!]
+				%	\centering
+				%	\caption{F1 Score (\%) for different fusion strategies and granularities}
+				%	\label{tab:fusion_results}
+				%	\begin{tabular}{l c c}
+				%		\toprule
+				%		Fusion Strategy & Granularity & F1 Score (\%) \\
+				%		\midrule
+				%		
+				%		individual\_pi & 4  & 79.29 $\pm$ 2.25 \\
+				%		individual\_pi & 8  & 89.94 $\pm$ 2.14 \\
+				%		individual\_pi & 15 & 59.61 $\pm$ 2.70 \\
+				%		\midrule
+				%		
+				%		individual\_m & 4  & 76.85 $\pm$ 1.85 \\
+				%		individual\_m & 8  & 72.66 $\pm$ 2.33 \\
+				%		individual\_m & 15 & 69.70 $\pm$ 2.67 \\
+				%		\midrule
+				%		
+				%		concatenated & 4  & 86.35 $\pm$ 1.74 \\
+				%		concatenated & 8  & 92.02 $\pm$ 2.16 \\
+				%		concatenated & 15 & 79.76 $\pm$ 3.27 \\
+				%		\midrule
+				%		
+				%		stacking\_rf & 4  & 89.81 $\pm$ 1.51 \\
+				%		stacking\_rf & 8  & 93.07 $\pm$ 2.70 \\
+				%		stacking\_rf & 15 & 82.50 $\pm$ 2.48 \\
+				%		\midrule
+				%		
+				%		stacking\_ae & 4  & 70.48 $\pm$ 8.23 \\
+				%		stacking\_ae & 8  & 72.44 $\pm$ 8.27 \\
+				%		stacking\_ae & 15 & 68.56 $\pm$ 6.13 \\
+				%		\midrule
+				%		
+				%		moe\_rf & 4  & 84.00 $\pm$ 1.32 \\
+				%		moe\_rf & 8  & 92.10 $\pm$ 1.50 \\
+				%		moe\_rf & 15 & 77.11 $\pm$ 2.94 \\
+				%		\midrule
+				%		
+				%		moe\_ae & 4  & 74.33 $\pm$ 3.44 \\
+				%		moe\_ae & 8  & 80.66 $\pm$ 4.32 \\
+				%		moe\_ae & 15 & 63.43 $\pm$ 5.68 \\
+				%		\midrule
+				%		
+				%		moe\_vae & 4  & 69.31 $\pm$ 1.29 \\
+				%		moe\_vae & 8  & 80.84 $\pm$ 2.02 \\
+				%		moe\_vae & 15 & 67.98 $\pm$ 3.03 \\
+				%		
+				%		\bottomrule
+				%	\end{tabular}
+				%
+				%\end{table}
+				
+			    \begin{figure}
+					\centering
+					\caption{F1 Score (\%) for different fusion strategies and granularities}
+					\includegraphics[width=0.8\linewidth]{images/whisker_box_plot_classes_all.png}
+				\end{figure}
+				
+			  \end{block}
+			
+			  \begin{block}{Future Work}
+			
+				\begin{enumerate}
+					\item Web portal for Human Activity Recognition (HAR) to predict user activities.
+					\item Scalable application that supports uploading CSV files with accelerometer and gyroscope data.
+					\item Secure platform implementing OAuth2 for authentication and authorization.
+					\item Multitenant architecture enabling isolated environments for different users or organizations.
+					\item Support for multiple predictive models to improve accuracy and robustness.
+				\end{enumerate}
+			
+			    \begin{figure}
+			      \centering
+			      \caption{Predictor view from WearablePerMed Portal}
+			   	  \includegraphics[width=0.9\linewidth]{images/portal.png}
+			    \end{figure}
+			
+			  \end{block}
+			
+			\end{column}
+			
+			\separatorcolumn
+		
+		\end{columns}
+
+	\end{frame}
+
+\end{document}
